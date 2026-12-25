@@ -64,7 +64,7 @@ export function Board() {
       <div className="outcome" aria-live="polite">
         <div className="score" key={current.id}>
           <strong>{result.score}</strong>
-          <span>out of 100 for {current.lead.name}</span>
+          <span> points for {current.lead.name}</span>
         </div>
         <ul className="why">{result.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
         <div className="reply">
