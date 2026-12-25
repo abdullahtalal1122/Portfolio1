@@ -1,44 +1,19 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google'
 import './globals.css'
-import { ThemeProvider } from '@/components/providers/theme-provider'
-import { Navbar } from '@/components/layout/navbar'
-import { GeminiChat } from '@/components/gemini-chat'
 
-const inter = Inter({ subsets: ['latin'] })
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' })
+const body = Instrument_Sans({ subsets: ['latin'], variable: '--font-body' })
 
-export const metadata: Metadata = {
-  title: 'Abdullah Talal - Full Stack Developer',
-  description: 'Portfolio showcasing cutting-edge web development projects with Next.js, API integrations, and modern UX/UI design.',
-  keywords: ['Full Stack Developer', 'Next.js', 'API Integration', 'WhatsApp', 'Social Media Automation'],
-  authors: [{ name: 'Abdullah Talal' }],
-  openGraph: {
-    title: 'Abdullah Talal - Full Stack Developer',
-    description: 'Portfolio showcasing cutting-edge web development projects',
-    type: 'website',
-  },
-}
+const title = 'Abdullah Talal | GoHighLevel and CRM automation'
+const description = 'I set up GoHighLevel automations and write the custom code that connects your CRM to everything else.'
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const metadata: Metadata = { title, description, openGraph: { title, description, type: 'website' } }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange        >
-          <Navbar />
-          <main className="min-h-screen bg-white dark:bg-gray-900">
-            {children}
-          </main>
-          <GeminiChat />
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body className="font-sans">{children}</body>
     </html>
   )
 }
