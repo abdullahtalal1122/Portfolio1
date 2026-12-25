@@ -136,7 +136,7 @@ export async function startTown(canvas: HTMLCanvasElement, getU: () => number, s
     const s = side(i), at = V(s * 13, 0, stopZ(i)), F = V(-s * .8, 0, .6), ry = Math.atan2(F.x, F.z)
     const g = new THREE.Group(); g.position.copy(at); g.rotation.y = ry; scene.add(g); buildings.push(g)
     make(stop.asset, g)
-    const n = stop.tech.length, rows = n > 5 ? [3, 3, 1] : n > 3 ? [3, n - 3] : [2, 1]
+    const n = stop.tech.length, rows = n === 3 ? [2, 1] : Array.from({ length: Math.ceil(n / 3) }, (_, r) => Math.min(3, n - r * 3))
     let k = 0
     rows.forEach((count, r) => { for (let c = 0; c < count; c++, k++) {
       const map = crateFace(stop.tech[k], CRATES[(k + i * 2) % CRATES.length], font); textures.push(map)

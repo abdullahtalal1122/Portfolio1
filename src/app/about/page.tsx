@@ -14,10 +14,10 @@ export default function About() {
         <p>I freelance part-time, so I take on small, clearly defined projects.</p>
       </div>
       <dl className="facts">
-        <div><dt>Automation</dt><dd>GoHighLevel, n8n, webhooks</dd></div>
+        <div><dt>Automation</dt><dd>GoHighLevel, n8n, webhooks, Stripe</dd></div>
         <div><dt>AI</dt><dd>Claude, OpenAI and Gemini APIs, voice agents</dd></div>
-        <div><dt>Code</dt><dd>Next.js, React, Node.js, NestJS</dd></div>
-        <div><dt>Data</dt><dd>MongoDB, Supabase</dd></div>
+        <div><dt>Code</dt><dd>Next.js, React, Node.js, NestJS, Python</dd></div>
+        <div><dt>Data and hosting</dt><dd>MongoDB, Supabase, Pinecone, AWS, Docker</dd></div>
         <div><dt>Languages</dt><dd>English, Urdu, Hindi</dd></div>
       </dl>
     </main>
