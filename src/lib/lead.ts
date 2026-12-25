@@ -41,6 +41,7 @@ export const STAGES: Record<Temperature, string> = {
   cold: 'Stay in touch',
 }
 
+const UNNAMED = 'Your lead'
 const URGENT = /\b(pain|painful|hurts?|broken|broke|swollen|swelling|bleeding)\b/i
 const READY = /\b(book|appointment|available|schedule|come in)\b/i
 
@@ -72,7 +73,7 @@ export function qualify(lead: Lead): Result {
     reasons.push('Capped at 100')
   }
   const temperature: Temperature = score >= 70 ? 'hot' : score >= 40 ? 'warm' : 'cold'
-  const first = lead.name.trim().split(/\s+/)[0] || 'there'
+  const first = lead.name === UNNAMED ? 'there' : lead.name.trim().split(/\s+/)[0] || 'there'
   const opening =
     lead.source === 'missed-call'
       ? `Hi ${first}, sorry we missed your call at Maple Street Dental.`
@@ -113,5 +114,5 @@ export function fromMessage(message: string): Lead {
       : /\bmonth\b/i.test(message)
         ? 'month'
         : 'browsing'
-  return { name: 'Your lead', service, timing, source: 'form', message, consent: true }
+  return { name: UNNAMED, service, timing, source: 'form', message, consent: true }
 }
