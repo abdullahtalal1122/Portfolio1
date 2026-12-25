@@ -6,5 +6,5 @@ A Next.js site with a lead follow-up demo. The demo is a simulation: it scores l
     npm run dev
 
 - `src/lib/lead.ts`: scoring rules and message text
-- `src/components/lead-demo.tsx`: the interactive demo
+- `src/components/board.tsx`: the interactive demo
 - `/lead-demo`: the demo alone, without contact details

@@ -96,3 +96,22 @@ export function qualify(lead: Lead): Result {
       : 'No texting consent, so no text is sent. The front desk gets a call task instead.',
   }
 }
+
+/** Guess what a free-text message is about, for the "type your own" lead. */
+export function fromMessage(message: string): Lead {
+  const service: Service = URGENT.test(message) || /emergency|urgent/i.test(message)
+    ? 'emergency'
+    : /implant/i.test(message)
+      ? 'implants'
+      : /whiten/i.test(message)
+        ? 'whitening'
+        : 'checkup'
+  const timing: Timing = /\b(today|now|asap|tonight)\b/i.test(message)
+    ? 'today'
+    : /\b(week|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i.test(message)
+      ? 'week'
+      : /\bmonth\b/i.test(message)
+        ? 'month'
+        : 'browsing'
+  return { name: 'Your lead', service, timing, source: 'form', message, consent: true }
+}
